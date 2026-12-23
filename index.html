@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Warm Little Christmas</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Merry &amp; Warm">
+<meta property="og:title" content="Merry &amp; Warm">
+<meta property="og:description" content="Bring the snowman to life. Find your Christmas vibe.">
+<meta property="og:url" content="https://langle-code.github.io/12-25-2026/">
+<meta property="og:image" content="https://langle-code.github.io/12-25-2026/og-christmas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://langle-code.github.io/12-25-2026/og-christmas.png">
+<meta name="description" content="Bring the snowman to life. Find your Christmas vibe.">
+<meta name="claude:search" content="A Christmas website with a cute snowman that turns white as you hold or tap it, with a rising power-up sound, then a Happy Christmas banner with snowflakes and a tune. Also a card maker that reads your Christmas vibe from your favorite movie and song, with a card to share or download. Gold and cream in light mode, dark red and black in dark mode.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--bg:#fbf4e2;--card:#fffaee;--text:#3a2a0e;--muted:#75603a;--accent:#94690a;--on:#fffaee;--line:#e6d3a3;--liq1:#e9bd45;--liq2:#b8860b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--card:#1c0508;--text:#f7e7e4;--muted:#c49a98;--accent:#a3121f;--on:#fff;--line:#4a0c13;--liq1:#c11a2a;--liq2:#6b0710}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--card:#1c0508;--text:#f7e7e4;--muted:#c49a98;--accent:#a3121f;--on:#fff;--line:#4a0c13;--liq1:#c11a2a;--liq2:#6b0710}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input:not([type=radio]){-webkit-user-select:text;user-select:text}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Figtree,system-ui,sans-serif;transition:background .4s,color .4s}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+header,section,footer{max-width:960px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center}
+.hbtns{display:flex;gap:8px}
+#vibeLine{margin:6px 0}
+button{font:600 15px Figtree,system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:10px 18px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.main{background:var(--accent);color:var(--on);border-color:var(--accent)}
+#hero{text-align:center}
+h1{font-size:clamp(2.2rem,7vw,4rem)}
+#snow{background:none;border:0;padding:0;width:min(280px,72vw);border-radius:20px;margin:12px auto;display:block;transition:transform .25s;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#snow:active{transform:scale(.96)}
+#snow svg{width:100%;display:block}
+:root{--empty:#c9bca0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--empty:#4a2a30}}
+:root[data-theme=dark]{--empty:#4a2a30}
+#party{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#0007;padding:20px;overflow:hidden}
+#party.on{display:grid}
+#banner{position:relative;z-index:1;background:var(--accent);color:var(--on);border:2px solid var(--line);border-radius:24px;padding:28px 36px;text-align:center}
+#banner h2{font-size:clamp(2rem,9vw,3.6rem);margin-bottom:16px}
+#banner button{margin:4px}
+.flake{position:absolute;top:-30px;color:#fff;text-shadow:0 0 4px #0008;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
+.list{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;min-height:190px}
+.card>div{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:opacity .5s,filter .5s}
+.card p{margin:0;color:var(--muted)}
+.card button{margin-top:auto}
+.real{opacity:0;filter:blur(6px);visibility:hidden}
+.ready .real{opacity:1;filter:none;visibility:visible}
+.ready .skel{opacity:0;pointer-events:none}
+.skel i{display:block;height:14px;width:100%;border-radius:8px;background:linear-gradient(100deg,var(--line) 40%,var(--card) 50%,var(--line) 60%) 0/300% 100%;animation:sh 1.3s linear infinite}
+.skel i:first-child{height:24px;width:65%}.skel i:nth-child(3){width:75%}.skel i:last-child{height:42px;width:110px;margin-top:auto;border-radius:99px}
+@keyframes sh{from{background-position:100% 0}to{background-position:0 0}}
+#menu{position:fixed;z-index:20;width:210px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 18px 40px #0005;opacity:0;transform:scale(.3);visibility:hidden;transition:transform .28s cubic-bezier(.3,1.4,.5,1),opacity .18s,visibility .28s}
+#menu.open{opacity:1;transform:none;visibility:visible}
+#menu button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px}
+#menu button:hover{background:var(--line)}
+footer{text-align:center;color:var(--muted)}
+#form,#out{display:grid;gap:14px;max-width:420px;margin:18px auto 0;text-align:center}
+#out[hidden]{display:none}
+#form>label{display:grid;gap:4px;text-align:left}
+input:not([type=radio]){font:16px Figtree,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);width:100%}
+fieldset{border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+canvas{width:100%;height:auto;border-radius:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h3>Merry &amp; Warm</h3><div class="hbtns"><button id="snd" aria-pressed="true">Sound on</button><button data-menu="main" aria-haspopup="true">Menu</button></div></header>
+<section id="hero">
+<h1>Bring the snowman to life</h1>
+<button id="snow" aria-label="Tap or hold to turn the snowman white">
+<svg viewBox="0 0 200 240" aria-hidden="true">
+<defs><clipPath id="c"><circle cx="100" cy="170" r="64"/><circle cx="100" cy="80" r="46"/></clipPath><clipPath id="hc"><path id="h" d="M100 172C82 160 76 152 76 143C76 132 92 129 100 140C108 129 124 132 124 143C124 152 118 160 100 172Z"/></clipPath></defs>
+<path d="M42 150L8 122M22 134L10 140M158 150L192 122M178 134L190 140" stroke="#7a4a22" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g style="fill:var(--empty);stroke:var(--accent);stroke-width:6"><circle cx="100" cy="170" r="64"/><circle cx="100" cy="80" r="46"/></g>
+<g style="fill:var(--empty)"><circle cx="100" cy="170" r="64"/><circle cx="100" cy="80" r="46"/></g>
+<g clip-path="url(#c)"><path id="w1" fill="#fff"/></g>
+<g fill="#231a14"><circle cx="83" cy="72" r="6"/><circle cx="117" cy="72" r="6"/></g><g fill="#fff"><circle cx="85" cy="70" r="2"/><circle cx="119" cy="70" r="2"/></g>
+<g fill="#f28b8b" opacity=".7"><circle cx="70" cy="88" r="8"/><circle cx="130" cy="88" r="8"/></g>
+<path d="M97 80L130 89L97 93Z" fill="#f07c1f"/><path d="M84 98Q100 110 116 98" stroke="#231a14" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M62 108Q100 130 138 108L140 122Q100 144 60 122ZM122 128L138 162L120 166L108 132Z" style="fill:var(--accent)"/>
+<path d="M70 42H130V8H70ZM55 40H145V50H55Z" fill="#231a14"/><path d="M70 30H130V40H70Z" fill="#b8860b"/>
+<use href="#h" style="fill:var(--card)"/><g clip-path="url(#hc)"><path id="w2" style="fill:var(--liq1)"/></g><use href="#h" fill="none" style="stroke:var(--accent);stroke-width:2"/>
+<g fill="#231a14"><circle cx="100" cy="190" r="5"/><circle cx="100" cy="209" r="5"/></g>
+</svg></button>
+<p id="msg" aria-live="polite">Hold the snowman, or keep tapping, to turn him white.</p>
+</section>
+<section id="plans">
+<h2>Find your Christmas vibe</h2>
+<p style="text-align:center;color:var(--muted);margin:6px 0 0">Tell us a movie and a song. We will read your Christmas vibe and put it on a card.</p>
+<form id="form">
+<label>Your name (optional)<input id="who" maxlength="24"></label>
+<label>Your favorite Christmas movie<input id="movie" maxlength="60" required></label>
+<label>Your favorite Christmas song<input id="song" maxlength="60" required></label>
+<fieldset><legend>Card color</legend>
+<label><input type="radio" name="col" value="green" checked> Green</label><label><input type="radio" name="col" value="red"> Red</label><label><input type="radio" name="col" value="gold"> Gold</label><label><input type="radio" name="col" value="white"> White</label></fieldset>
+<button class="main">Reveal my vibe</button>
+</form>
+<div id="out" hidden><div class="card" id="box"><div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="real"><canvas id="cv" width="800" height="1000" role="img" aria-label="Your Christmas card"></canvas></div></div>
+<p id="vibeLine"></p>
+<p><button id="share">Share card</button> <button id="down">Download card</button></p><p id="note" aria-live="polite"></p></div>
+</section>
+<footer id="wish" hidden><h2 lang="ar" dir="rtl">عيد ميلاد مجيد</h2><p>Merry Christmas to you and everyone at your table.</p></footer>
+<div id="menu" role="menu"></div>
+<div id="party" role="dialog" aria-label="Happy Christmas"><div id="banner"><h2>Happy Christmas</h2><button id="again">Play the tune again</button><button id="melt">Start over</button></div></div>
+<script>
+const $=id=>document.getElementById(id),root=document.documentElement;
+['contextmenu','selectstart','copy','cut','dragstart'].forEach(n=>document.addEventListener(n,e=>{if(!e.target.closest||!e.target.closest('input'))e.preventDefault()}));
+try{const t=localStorage.getItem('t');if(t)root.dataset.theme=t}catch(e){}
+
+// liquid snowman
+let level=0,target=0,slosh=4,time=0,holding=false,done=false,ac,nodes=[];
+// sounds: a rising power-up while pressing, chimes at 25/50/75%, a fanfare at 100%
+let soundOn=true,charge=null;
+const tone=(f,t,d,type,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)};
+function ding(k){if(!soundOn)return;audio();if(!ac)return;tone([659.25,783.99,987.77][k-1],ac.currentTime,.3,'triangle',.16)}
+function chargeStart(){if(!soundOn||charge)return;audio();if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain(),t=ac.currentTime;
+o.type='square';o.frequency.value=160+level*1000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.06);l.frequency.value=9;lg.gain.value=22;l.connect(lg).connect(o.frequency);o.connect(g).connect(ac.destination);o.start();l.start();charge={o:o,g:g,l:l}}
+function chargeStop(){if(!charge||!ac)return;const c=charge,t=ac.currentTime;charge=null;c.g.gain.cancelScheduledValues(t);c.g.gain.setTargetAtTime(.0001,t,.04);c.o.stop(t+.3);c.l.stop(t+.3)}
+function fanfare(){if(!soundOn)return;audio();if(!ac)return;const t=ac.currentTime+.02;[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,t+i*.09,.16,'square',.09));tone(1046.5,t+.4,.6,'triangle',.14);tone(1318.5,t+.4,.6,'triangle',.08)}
+function revealChime(){if(!soundOn)return;audio();if(!ac)return;const t=ac.currentTime;[880,1108.7,1318.5].forEach((f,i)=>tone(f,t+i*.11,.4,'triangle',.12))}
+$('snd').onclick=()=>{soundOn=!soundOn;$('snd').textContent=soundOn?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',soundOn);if(!soundOn){chargeStop();nodes.forEach(o=>{try{o.stop()}catch(e){}});nodes=[]}};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function wave(top,bottom,off,amp){const y=bottom+12-level*(bottom-top+24);let d='M0 260';for(let x=0;x<=200;x+=8)d+=`L${x} ${y+Math.sin(x/24+time+off)*amp}`;return d+'L200 260Z'}
+function tick(){if(holding)add(.006);if(charge&&ac)charge.o.frequency.setTargetAtTime(160+level*1000,ac.currentTime,.05);level+=(target-level)*.12;slosh+=(3-slosh)*.04;if(!still)time+=.06;$('w1').setAttribute('d',wave(34,234,0,slosh));$('w2').setAttribute('d',wave(132,172,2,2));requestAnimationFrame(tick)}
+function add(n){if(done)return;const q0=Math.floor(target*4);target=Math.min(1,target+n);const q1=Math.floor(target*4);if(q1>q0&&q1<4)ding(q1);slosh=8;$('msg').textContent=Math.round(target*100)+'% snowy';if(target>=1){done=true;holding=false;celebrate()}}
+function audio(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();ac.resume()}
+function tune(delay){audio();if(!ac||!soundOn)return;nodes.forEach(o=>{try{o.stop()}catch(e){}});nodes=[];let t=ac.currentTime+(typeof delay==='number'?delay:.1);
+'E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2'.split(' ').forEach(s=>{const d=+s.slice(1)*.27,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99}[s[0]];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);nodes.push(o);t+=d})}
+function celebrate(){$('msg').textContent='He is all white. Happy Christmas!';const p=$('party');p.querySelectorAll('.flake').forEach(f=>f.remove());for(let i=0;i<50;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*22}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*8}s`;p.append(f)}p.classList.add('on');chargeStop();fanfare();tune(.8);$('again').focus({preventScroll:true})}
+function melt(){chargeStop();done=false;target=0;$('party').classList.remove('on');nodes.forEach(o=>{try{o.stop()}catch(e){}});$('msg').textContent='Hold the snowman, or keep tapping, to turn him white.'}
+function pour(){add(.12)}
+const s=$('snow');
+s.onpointerdown=e=>{audio();add(.05);holding=true;chargeStart()};
+['pointerup','pointercancel','pointerleave'].forEach(n=>s.addEventListener(n,()=>{holding=false;chargeStop()}));
+addEventListener('pointerup',()=>ac&&ac.resume());
+s.onclick=e=>{audio();if(!e.detail)add(.12)};
+s.oncontextmenu=e=>e.preventDefault();
+tick();
+
+$('again').onclick=()=>tune();$('melt').onclick=melt;
+// skeleton handoff
+const looks={green:['#0f4d2e','#fff6e0','#d63a3a'],red:['#8b0f1c','#fff6e0','#2f8f57'],gold:['#d9ab3c','#2b1d05','#fffaee'],white:['#fffdf7','#3a2a0e','#b8860b']};
+let timer,blob,downloads=null;
+window.claude&&claude.use('downloads').then(d=>downloads=d);
+// ---- Christmas vibe: a playful read of your movie and song ----
+// [keys, vibe name, sentence, [cozy, sparkle, chaos]]
+const MOVIES=[
+[['home alone'],'Cozy Chaos','You plan every detail, laugh at the mess, and still make it the best night of the year.',[78,60,92]],
+[['elf'],'Pure Sparkle','You believe in joy out loud, and you make everyone around you believe it too.',[70,98,70]],
+[['love actually'],'Hopeless Romantic','You are the first to write the card and the last to leave the party.',[80,75,45]],
+[['polar express'],'Midnight Believer','You still listen for the bell, and the magic keeps showing up for you.',[85,88,30]],
+[['die hard'],'Action Elf','Nothing says Christmas to you like a plot twist and a very good rooftop.',[40,50,98]],
+[['grinch'],'Lovable Grump','Tough on the outside, soft in the middle, and first to quietly pass the gravy.',[75,45,70]],
+[['klaus'],'Quiet Giver','You do the kind thing and let someone else take the credit.',[88,60,25]],
+[['christmas carol','muppet christmas'],'Old Soul','You love the traditions, the stories, and the people who tell them.',[90,55,30]],
+[['nightmare before christmas','nightmare before'],'Spooky Sparkle','You decorate in black and gold, and call it festive.',[55,85,75]],
+[['the holiday'],'Fresh Start Dreamer','You treat December as a chance to begin again.',[82,70,35]],
+[['santa clause'],'Wonder Seeker','You keep one eye on the sky, just in case.',[72,90,50]],
+[['frozen'],'Winter Heart','Big feelings, bigger sing-alongs, and snow in your hair.',[65,92,60]],
+[['jingle all the way'],'Last-Minute Hero','You will cross the whole city for the perfect gift at 11:58 pm.',[45,60,98]],
+[['christmas vacation'],'Joyful Disaster','Your lights are blinding, your plans are ambitious, and your family loves it anyway.',[70,70,96]],
+[['wonderful life'],'Dreamer with Purpose','You believe one person can change the whole town, and you are probably right.',[85,70,35]],
+[['miracle on 34th'],'Gentle Skeptic','You say you do not believe in it, then you quietly leave out the cookies.',[80,70,40]],
+[['arthur christmas'],'Last-Mile Helper','You make sure every single gift arrives, even the late ones.',[65,75,85]],
+[['christmas chronicles'],'Adventure Seeker','You spot a sleigh and chase it, with snacks.',[60,85,80]]];
+const SONGS=[
+[['all i want for christmas'],'Main Character','You walk into December like it is the opening scene.',[60,96,70]],
+[['last christmas'],'Bittersweet Heart','Underneath, you feel everything, and somehow it sounds beautiful.',[70,70,50]],
+[['jingle bell'],'Classic Spirit','You trust what has always worked, and you are usually right.',[80,75,45]],
+[['silent night'],'Peaceful Soul','You find the quiet in the loudest week of the year.',[96,60,15]],
+[['feliz navidad'],'Fiesta Heart','You turn any room into a party before the food is even out.',[65,85,85]],
+[['let it snow'],'Snug Dreamer','You are happiest under a blanket with good company.',[98,65,25]],
+[['white christmas'],'Nostalgic Soul','You collect memories the way other people collect ornaments.',[92,70,25]],
+[['santa baby'],'Playful Charmer','You ask for the moon, and you smile while you do it.',[55,88,60]],
+[['rudolph'],'Underdog Hero','You shine brightest exactly when it matters.',[70,90,50]],
+[['carol of the bells'],'Dramatic Flair','You bring the whole orchestra to a quiet evening.',[45,85,85]],
+[['o holy night','oh holy night'],'Big Voice','You always go for the high note, and you nail it.',[75,85,45]],
+[['driving home for christmas'],'Homebound Heart','Home is a person to you, not a place.',[90,60,40]],
+[['mistletoe'],'Sweet Flirt','You always leave a little room for magic.',[70,85,55]],
+[['wonderful christmastime'],'Bright Optimist','You decide it is a good day, and then it is.',[70,92,55]],
+[['sleigh ride'],'Joyride Spirit','You say yes to the scenic route, every time.',[70,85,60]],
+[['winter wonderland'],'Snow-Globe Dreamer','You see the whole world as one tiny shining scene.',[85,85,35]],
+[['blue christmas'],'Velvet Blues','You love Christmas best when it has a little ache in it.',[80,50,35]],
+[['rockin around the christmas tree','rocking around the christmas tree'],'Rockin Spirit','You never met a tree you could not dance around.',[50,85,90]],
+[['beginning to look a lot like christmas'],'Early Bird','You start decorating in October and call it timing.',[70,90,70]]];
+// words that hint at a mood when a title is not one we know
+const MOODS=[
+[/\b(snow|snowy|snowman|winter|frost|frosty|ice|icy|cold|flake|flakes)\b/,[8,3,-8],[['Snow Day Dreamer','You treat the first snowfall like a personal holiday.'],['Frosty Optimist','Cold hands, warm heart, and a plan for hot drinks.']],[['Snowfall Heart','Your soundtrack drifts down softly and settles on everything.'],['Winter Hum','You hum along without noticing, and everyone else joins in.']]],
+[/\b(silent|quiet|calm|peace|peaceful|still|hush|midnight|star|stars)\b/,[10,2,-14],[['Quiet Light','You are the calm in the middle of the busiest week.'],['Still Water','You notice the small things everyone else rushes past.']],[['Hushed Hymn','Your soundtrack is soft enough to hear the snow.'],['Gentle Glow','Your soundtrack warms the room without making a sound of its own.']]],
+[/\b(party|dance|dancing|rock|rockin|rocking|jingle|bells|bell|disco|fiesta|jam|rave)\b/,[-8,8,14],[['Party Starter','You turn on the lights and the music, and the house follows.'],['Festive Firecracker','You arrive loud, leave late, and are never forgotten.']],[['Sleigh-Bell Swagger','Your soundtrack has a beat, and so do you.'],['Dancing Spirit','Your soundtrack makes it impossible to sit still.']]],
+[/\b(love|heart|baby|kiss|kisses|mistletoe|darling|romance|sweetheart|honey)\b/,[4,6,-4],[['Soft-Hearted Romantic','You believe the best stories end under the mistletoe.'],['Candlelight Heart','You make ordinary evenings feel like a movie scene.']],[['Slow-Dance Soul','Your soundtrack is made for two people and one small kitchen.'],['Whispered Wish','Your soundtrack says the thing you are shy to say.']]],
+[/\b(home|fire|fireside|hearth|cozy|cosy|blanket|cocoa|kitchen|family)\b/,[12,0,-8],[['Fireside Soul','You are happiest where the blanket is big and the light is low.'],['Home Keeper','You make any room feel like the place everyone is welcome.']],[['Hearthside Hum','Your soundtrack sounds like a warm kitchen.'],['Comfort Chorus','Your soundtrack is a hug in musical form.']]],
+[/\b(magic|magical|wonder|santa|angel|angels|miracle|dream|dreams|wish|wishes|fairy|reindeer)\b/,[0,12,0],[['Wonder Chaser','You look for magic on purpose, and you find it.'],['Starry-Eyed Believer','You still make a wish on the first star.']],[['Enchanted Echo','Your soundtrack sparkles a little at the edges.'],['Wishing Star','Your soundtrack always ends with a wish.']]],
+[/\b(gold|golden|shine|shining|bright|light|lights|candle|candles|sparkle|glitter|glow)\b/,[2,12,-2],[['Golden Glow','You light up every corner you walk into.'],['Candle Keeper','You are the one who lights the room before anyone asks.']],[['Bright Refrain','Your soundtrack shines brighter the longer it plays.'],['Glittering Groove','Your soundtrack leaves a little glitter wherever it goes.']]],
+[/\b(sad|blue|lonely|alone|tears|goodbye|miss|missing|remember|memories)\b/,[6,-2,-8],[['Tender Heart','You feel Christmas deeply, and that is your superpower.'],['Memory Keeper','You remember who sat where, and what made them laugh.']],[['Wistful Melody','Your soundtrack remembers everyone who is not at the table.'],['Quiet Ache','Your soundtrack is sweet, and a little sad, in the best way.']]],
+[/\b(dark|ghost|spooky|nightmare|horror|zombie|vampire|monster|shadow)\b/,[-4,4,6],[['Gothic Gleam','You like your Christmas with candles and a little shadow.'],['Midnight Mischief','You hang the lights, then tell the best ghost story.']],[['Dark Velvet','Your soundtrack hums low and smoky.'],['Moonlit March','Your soundtrack walks slowly through the snow at midnight.']]],
+[/\b(crazy|wild|chaos|mad|disaster|mess|mayhem|riot|funny|vacation)\b/,[-6,2,16],[['Merry Mayhem','Your plans are bold, your timer is broken, and dinner is still amazing.'],['Glorious Disaster','Something will fall over, and you will laugh the loudest.']],[['Wild Refrain','Your soundtrack gets louder by the verse.'],['Loud and Proud','Your soundtrack has no volume knob, on purpose.']]]];
+const MOVIE_DEF=[['Cozy Dreamer','You are happiest in a warm room with something good on.'],['Festive Wanderer','You collect Christmas moments wherever you find them.'],['Gentle Spark','You light up a room without raising your voice.'],['Bright-Eyed Believer','You still get a little excited when the first lights go up.'],['Snowy Optimist','You expect the best, and the weather usually obliges.'],['Warm-Hearted Host','Your door is open and the table is always set for one more.'],['Jolly Wildcard','Nobody can predict your December, and that is the fun of it.'],['Sleepy Sweetheart','You mean to stay up for midnight, and you almost always do not.'],['Ribbon Wizard','Your gifts look so good that people hate to open them.'],['Carol Captain','You start the singing, and the whole room follows.'],['Cookie Commander','You decide the menu, and no one argues.'],['Starlight Wanderer','You walk home the long way to see the lights.'],['Mug Philosopher','You solve the world over one more warm drink.'],['Kind Rebel','You keep your own traditions, and invite everyone in.']];
+const SONG_DEF=[['Soft Melody','Your soundtrack is gentle, and it carries you through the busy days.'],['Joyful Noise','Your soundtrack is loud, happy, and very hard to resist.'],['Midnight Mood','Your soundtrack plays best after the house goes quiet.'],['Sing-Along Spirit','Your soundtrack gets stronger the more voices join in.'],['Snowfall Heart','Your soundtrack is slow, warm, and a little sentimental.'],['Jingle in Your Step','Your soundtrack follows you down every hallway.'],['Golden Hour Hum','Your soundtrack sounds best in the last light of the day.'],['Candlelit Chorus','Your soundtrack is best shared with a few close people.'],['Porch Light Tune','Your soundtrack is a welcome for whoever walks in.'],['Peppermint Pulse','Your soundtrack is bright, sharp, and a little bit sweet.'],['Fireplace Folk','Your soundtrack crackles softly and never rushes.'],['Mistletoe Melody','Your soundtrack keeps a small secret.'],['Tinsel Tempo','Your soundtrack is shiny and a little bit extra.'],['Evergreen Echo','Your soundtrack lasts long after December ends.']];
+const EVE={0:['Wrapping the last gift in pajamas, with a movie on in the background','Reading by the tree with a blanket and a very full mug','Baking one more tray of cookies than anyone asked for','Watching the tree lights flicker and not saying a word','Sitting by the window, counting the first stars','Making hot chocolate for everyone, one tall mug at a time','Rewatching your favorite Christmas movie for the fifth time this year','Writing cards by candlelight'],
+1:['Hanging the last strand of lights and taking a photo of it','Dancing around the kitchen while the food cooks','Singing every word of every Christmas song, at full volume','Dressing up for Noche Buena like it is a red carpet','Decorating the tree one more time, because it can always sparkle more','Making a wish on the first star you spot','Singing carols until your voice gives out','Setting out cookies and a little note for Santa'],
+2:['Wrapping gifts at the very last minute with tape in your teeth','Hunting for the one gift you hid too well','Running to the store for one forgotten ingredient at 10:45 pm','Untangling a knot of lights that was packed neatly last year','Hosting twelve people in a kitchen made for four','Taste-testing every dish before dinner, very dramatically','Arguing happily over which movie to watch, then falling asleep through it','Racing the clock to finish everything before midnight']};
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+// does the text contain the title? tolerates typos and missing spaces; short words must match exactly
+function has(text,key){const t=norm(text);if(key.length<=5)return new RegExp('\\b'+key+'\\b').test(t);
+ const T=t.replace(/ /g,''),K=key.replace(/ /g,'');if(T.includes(K))return true;const tol=K.length>=14?3:K.length>=9?2:1;
+ for(let w=K.length-1;w<=K.length+1;w++)for(let i=0;i+w<=T.length;i++)if(lev(T.slice(i,i+w),K)<=tol)return true;return false}
+function hash(t){let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const clamp=x=>Math.max(30,Math.min(99,Math.round(x)));
+// a known title, then a mood word, then a pick based on the letters
+function pick(list,text,def,kind){const t=norm(text);for(const e of list)if(e[0].some(k=>has(text,k)))return{tag:e[1],line:e[2],m:e[3],known:true};
+ const h=hash(t);let best=null,bn=0;for(const md of MOODS){const n=(t.match(new RegExp(md[0].source,'g'))||[]).length;if(n>bn){bn=n;best=md}}
+ if(best){const md=best,e=md[kind+1][h%2];return{tag:e[0],line:e[1],m:[clamp(60+md[1][0]+(h>>>3)%20),clamp(60+md[1][1]+(h>>>9)%20),clamp(55+md[1][2]+(h>>>15)%25)],known:false}}
+ const d=def[h%def.length];return{tag:d[0],line:d[1],m:[55+(h>>>3)%44,55+(h>>>9)%44,40+(h>>>15)%58],known:false}}
+function vibe(movie,song){const a=pick(MOVIES,movie,MOVIE_DEF,1),b=pick(SONGS,song,SONG_DEF,2),h=hash((movie+'|'+song).toLowerCase());
+ const m=[0,1,2].map(i=>clamp((a.m[i]+b.m[i])/2+((h>>>(i*5))%9)-4)),top=m.indexOf(Math.max(...m)),pool=EVE[top];
+ const rare=!a.known&&!b.known?'A rare pair. You really do have your own Christmas.':(!a.known||!b.known)?'A rare pick. That is what makes it yours.':'';
+ return{title:a.tag+' \u00d7 '+b.tag,sub:movie.trim()+' \u00d7 '+song.trim(),blurb:a.line+' '+b.line,m:m,eve:pool[(h>>>7)%pool.length],rare:rare}}
+function lines(c,text,maxW){const out=[];let line='';for(const w of text.split(' ')){const t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}out.push(line);return out}
+function draw(){const c=$('cv').getContext('2d'),[bg,ink,trim]=looks[document.querySelector('[name=col]:checked').value],serif="'Cormorant Garamond',Georgia,serif";
+const name=$('who').value.trim(),v=vibe($('movie').value,$('song').value);
+c.fillStyle=bg;c.fillRect(0,0,800,1000);c.strokeStyle=trim;c.lineWidth=2;c.strokeRect(40,40,720,920);c.lineWidth=1;c.strokeRect(52,52,696,896);c.textAlign='center';
+const rule=y=>{c.strokeStyle=trim;c.lineWidth=1.5;c.beginPath();c.moveTo(270,y);c.lineTo(378,y);c.moveTo(422,y);c.lineTo(530,y);c.stroke();c.fillStyle=trim;c.beginPath();c.moveTo(400,y-9);c.lineTo(409,y);c.lineTo(400,y+9);c.lineTo(391,y);c.fill();c.fillStyle=ink};
+c.fillStyle=ink;c.letterSpacing='7px';c.font='500 24px '+serif;c.fillText((name?name.toUpperCase()+'\u2019S':'MY')+' CHRISTMAS VIBE',400,120,640);c.letterSpacing='0px';rule(154);
+let size=80,y=240;c.font='italic 500 '+size+'px '+serif;let tl=lines(c,v.title,640);
+while(tl.length>2&&size>44){size-=4;c.font='italic 500 '+size+'px '+serif;tl=lines(c,v.title,640)}
+tl.forEach(t=>{c.fillText(t,400,y);y+=size*1.06});
+c.font='italic 500 28px '+serif;c.globalAlpha=.8;lines(c,v.sub,620).slice(0,2).forEach(t=>{c.fillText(t,400,y+22);y+=32});c.globalAlpha=1;y+=22;rule(y);y+=46;
+const limit=725-(v.rare?32:0);let bs=34;c.font='500 '+bs+'px '+serif;let bl=lines(c,v.blurb,620);
+while(y+bl.length*bs*1.38>limit&&bs>22){bs-=2;c.font='500 '+bs+'px '+serif;bl=lines(c,v.blurb,620)}
+bl.forEach((t,i)=>c.fillText(t,400,y+i*bs*1.38));y+=bl.length*bs*1.38;
+if(v.rare){c.font='italic 500 24px '+serif;c.globalAlpha=.85;c.fillText(v.rare,400,y+6,640);c.globalAlpha=1}
+['COZY','SPARKLE','CHAOS'].forEach((lab,i)=>{const yy=770+i*34;c.textAlign='left';c.font='500 20px '+serif;c.letterSpacing='4px';c.fillStyle=ink;c.fillText(lab,92,yy);c.letterSpacing='0px';
+ c.globalAlpha=.22;c.fillRect(250,yy-13,360,12);c.globalAlpha=1;c.fillStyle=trim;c.fillRect(250,yy-13,360*v.m[i]/100,12);c.fillStyle=ink;c.textAlign='right';c.font='500 24px '+serif;c.fillText(v.m[i]+'%',708,yy)});
+c.textAlign='center';c.fillStyle=ink;c.letterSpacing='5px';c.font='500 18px '+serif;c.fillText('ON CHRISTMAS EVE YOU ARE',400,884);c.letterSpacing='0px';
+c.font='italic 500 25px '+serif;lines(c,v.eve,640).slice(0,2).forEach((t,i)=>c.fillText(t,400,914+i*28));
+$('cv').setAttribute('aria-label','Christmas vibe card: '+v.title+'. '+v.blurb+' On Christmas Eve you are '+v.eve+'.');$('vibeLine').textContent='Your Christmas vibe: '+v.title;
+blob=null;$('cv').toBlob(b=>blob=b,'image/png')}
+$('form').onsubmit=e=>{e.preventDefault();clearTimeout(timer);blob=null;const box=$('box');box.classList.remove('ready');$('out').hidden=false;$('note').textContent='';$('out').scrollIntoView();
+timer=setTimeout(async()=>{try{await Promise.race([Promise.all([document.fonts.load("italic 500 52px 'Cormorant Garamond'"),document.fonts.load("500 22px 'Cormorant Garamond'")]),new Promise(r=>setTimeout(r,1500))])}catch(x){}draw();box.classList.add('ready');revealChime()},900)};
+$('share').onclick=async()=>{if(!blob)return;const files=[new File([blob],'christmas-card.png',{type:'image/png'})];try{if(!navigator.canShare||!navigator.canShare({files}))throw new Error('unsupported');await navigator.share({files,title:'Happy Christmas'})}catch(x){if(x.name!=='AbortError')$('note').textContent='Sharing is not available here. Download the card, then send it from your gallery or files.'}};
+$('down').onclick=async()=>{if(!blob)return;if(!downloads){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='christmas-card.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);$('note').textContent='Check your downloads for the card.';return}try{await downloads.save({filename:'christmas-card.png',data:blob});$('note').textContent='Card saved.'}catch(x){$('note').textContent='The card was not saved. Tap Download card to try again.'}};
+
+// origin-aware menu
+const menu=$('menu');let opener;
+const close=()=>{menu.classList.remove('open');opener&&opener.setAttribute('aria-expanded','false');opener=null};
+function open(btn){
+const items=btn.dataset.menu=='main'?[['Find my vibe',()=>$('plans').scrollIntoView()],['Build the snowman',()=>{scrollTo(0,0);pour()}],['Christmas greeting',()=>{$('wish').hidden=false;$('wish').scrollIntoView()}],['Switch theme',()=>{const dark=root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('t',root.dataset.theme)}catch(e){}}]]
+:[['Add snow to the snowman',()=>{scrollTo(0,0);pour()}],['Mark as favorite',()=>{btn.textContent='Favorite ★'}]];
+menu.replaceChildren(...items.map(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.role='menuitem';b.onclick=()=>{close();fn()};return b}));
+const r=btn.getBoundingClientRect(),w=210,h=menu.offsetHeight;
+const x=Math.max(10,Math.min(r.left+r.width/2>innerWidth/2?r.right-w:r.left,innerWidth-w-10));
+const up=r.bottom+h+10>innerHeight,y=up?r.top-h-8:r.bottom+8;
+menu.style.transition='none';menu.classList.remove('open');
+menu.style.left=x+'px';menu.style.top=y+'px';
+menu.style.transformOrigin=`${r.left+r.width/2-x}px ${up?'bottom':'top'}`;
+menu.offsetWidth;menu.style.transition='';menu.classList.add('open');
+opener=btn;btn.setAttribute('aria-expanded','true');menu.firstChild.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-menu]');if(b){b===opener?close():open(b)}else if(!menu.contains(e.target))close()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&opener){opener.focus();close()}});
+addEventListener('scroll',close,{passive:true});addEventListener('resize',close);
+</script>
+</body>
+</html>
